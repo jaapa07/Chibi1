@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Molengo: massa de heróis</title>
+<meta name="claude:search" content="Jogo de plataforma 3D chibi toon em que o jogador desenha o corpo do herói com o dedo ou o mouse. O traço infla em massinha e a forma decide a física: alto escala, largo plana e boia, redondo rola. Seis heróis chibi, moldes de coração, estrela, lua e gato, evolução pelo jeito de desenhar e uma gata gigante no centro do mundo. Também: draw to play, puzzle platformer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1f3d;--creme:#fff4e0;--sol:#ffcf2e;--tomate:#f2513f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+body{background:#8fdcf5;color:var(--ink);font:600 16px/1.35 Grandstander,ui-rounded,"Trebuchet MS",sans-serif}
+canvas{display:block}#tela,#lousa{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;border:3px solid var(--ink);background:var(--creme);border-radius:16px;min-height:46px;padding:6px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button.p{background:var(--sol);font-size:22px;font-weight:900;padding:10px 30px}
+.so{display:none}[data-modo=jogo] .so.j,[data-modo=pausa] .so.pa,[data-modo=festa] .so.f,[data-modo=titulo] .so.t{display:flex}
+i{display:block;background:url(retratos.webp) 0 0/600% 100%}
+#titulo{position:fixed;inset:0;padding:clamp(18px,4vw,56px);flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;pointer-events:none}
+#titulo>*{pointer-events:auto;max-width:430px}
+h1{margin:0;font-weight:900;font-size:clamp(60px,10vw,118px);line-height:.9;color:var(--creme);paint-order:stroke fill;-webkit-text-stroke:14px var(--ink);filter:drop-shadow(0 7px 0 var(--ink))}
+#titulo p{margin:0;font-size:19px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px var(--ink)}
+.bs{display:flex;flex-wrap:wrap;gap:12px;align-items:center}[hidden]{display:none!important}
+#topo{position:fixed;top:12px;left:12px;right:12px;gap:8px;align-items:flex-start;pointer-events:none}#topo>*{pointer-events:auto}
+#placar{display:flex;gap:14px;background:var(--creme);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;font-variant-numeric:tabular-nums;margin-right:auto;pointer-events:none}
+#placar span::before{font-weight:600;opacity:.75;margin-right:5px}#nb::before{content:"Botões"}#nt::before{content:"Tempo"}
+#time{position:fixed;left:12px;top:70px;flex-direction:column;gap:7px}
+#time button{width:50px;height:50px;min-height:0;padding:0;border-radius:50%;overflow:hidden;box-shadow:0 3px 0 var(--ink)}#time i{width:100%;height:100%}
+#time button[aria-pressed=true]{border-color:#fff;outline:4px solid var(--tomate);width:58px;height:58px}
+#time button:disabled{cursor:default;background:var(--ink)}#time button:disabled i{filter:brightness(0) opacity(.45)}
+#dica,#aviso{position:fixed;left:50%;transform:translate(-50%,-14px);opacity:0;transition:.25s;pointer-events:none;text-align:center;width:max-content;max-width:min(560px,calc(100vw - 150px))}
+#dica.on,#aviso.on{opacity:1;transform:translate(-50%,0)}
+[data-modo=titulo] #dica,[data-modo=festa] #dica,[data-modo=pausa] #dica,[data-modo=festa] #aviso{display:none}
+#dica{top:72px;background:var(--creme);border:3px solid var(--ink);border-radius:18px;padding:9px 18px;font-size:17px}
+#aviso{bottom:128px;font-size:23px;font-weight:900;color:#fff;paint-order:stroke fill;-webkit-text-stroke:7px var(--ink);max-width:calc(100vw - 32px)}
+#cartao{position:fixed;right:12px;top:72px;display:flex;gap:12px;align-items:center;width:min(350px,calc(100vw - 100px));background:var(--sol);border:3px solid var(--ink);border-radius:20px;padding:10px;box-shadow:0 5px 0 var(--ink);transform:translateX(120%);opacity:0;visibility:hidden;transition:.35s;pointer-events:none}
+#cartao.on{transform:none;opacity:1;visibility:visible}#cartao i{flex:none;width:76px;height:76px;border-radius:14px;border:3px solid var(--ink)}#cartao b{font-size:18px;font-weight:900;display:block}#cartao span{display:block;font-size:15px}#cartao .ev{margin-top:4px;font-weight:700}
+#ficha{position:fixed;width:max-content;left:50%;bottom:14px;transform:translateX(-50%);align-items:center;gap:8px;pointer-events:none;background:var(--creme);border:3px solid var(--ink);border-radius:20px;padding:4px 16px 4px 6px;max-width:min(420px,calc(100vw - 24px))}
+#ficha>div{max-width:300px}#ficha canvas{width:64px;height:64px;flex:none}#traits{font-size:16px;font-weight:700}#evo{font-size:14px;line-height:1.2}
+#toque{position:fixed;left:14px;right:14px;bottom:18px;justify-content:space-between;pointer-events:none}
+#toque button{pointer-events:auto;width:68px;height:68px;padding:0;border-radius:24px;background:rgba(255,244,224,.88);font-size:26px;font-weight:900}#toque div{display:flex;gap:10px}#toque #bp{width:84px;font-size:17px}
+@media(hover:hover) and (pointer:fine){#toque{display:none!important}}
+@media(hover:none),(pointer:coarse){#ficha{bottom:100px}#aviso{bottom:192px}.tec{display:none}}
+.pan{position:fixed;inset:0;align-items:center;justify-content:center;padding:16px;background:rgba(58,31,61,.45)}
+.pan>div{background:var(--creme);border:4px solid var(--ink);border-radius:28px;padding:24px;width:min(430px,100%);max-height:100%;overflow:auto;display:grid;gap:14px}
+h2{margin:0;font-size:34px;font-weight:900;line-height:1.05}dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}dd{margin:0;font-weight:700}p{margin:0}
+#fim{background:none;align-items:flex-end;justify-content:flex-end;pointer-events:none}#fim>div{pointer-events:auto;width:min(370px,100%)}
+#carregando{position:fixed;inset:0;display:grid;place-items:center;background:#8fdcf5;font-size:22px;font-weight:700;z-index:9;text-align:center;padding:16px}
+@media(max-width:700px){#titulo{justify-content:space-between;align-items:center;text-align:center;padding-block:28px}#titulo h1{margin-bottom:auto}#titulo .bs{justify-content:center}h1{font-size:clamp(58px,19vw,104px)}#dica{max-width:calc(100vw - 96px);left:calc(50% + 34px);font-size:16px}#fim{justify-content:center}#fim h2{font-size:26px}#fim>div{padding:16px;gap:8px}#topo button{padding:6px 11px}#placar{gap:10px;padding:8px 10px;font-size:15px}#placar span::before{content:none}#nb::after{content:" botões"}}
+@media(max-height:480px){#time{flex-direction:row;top:auto;bottom:100px}#ficha{bottom:12px}#time button{width:42px;height:42px}#titulo{gap:8px}h1{font-size:64px}#aviso{bottom:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-modo="carga">
+<canvas id="tela" aria-label="Mundo do jogo"></canvas>
+<canvas id="lousa"></canvas>
+<div id="carregando">Amassando a massinha…</div>
+
+<section id="titulo" class="so t">
+  <h1>Molengo</h1>
+  <p>A gata gigante espirrou e espalhou o time. Desenhe o corpo do herói e vá buscar todo mundo.</p>
+  <div class="bs"><button id="continuar" class="p" hidden>Continuar</button><button id="novo" class="p">Jogar</button></div>
+  <p class="tec">Setas ou A e D para andar, espaço para pular. Arraste o mouse para desenhar, em qualquer lugar.</p>
+</section>
+
+<header id="topo" class="so j"><div id="placar"><span id="nb">0</span><span id="nt">0:00</span></div><button id="som" aria-pressed="false">Som</button><button id="pausar">Pausa</button></header>
+<nav id="time" class="so j" aria-label="Trocar de herói"></nav>
+<div id="dica" role="status"></div><div id="aviso" role="status"></div><div id="cartao" role="status"></div>
+<div id="ficha" class="so j"><canvas id="mini" width="80" height="80"></canvas><div><div id="traits"></div><div id="evo"></div></div></div>
+<div id="toque" class="so j"><div><button id="be" aria-label="Esquerda">◀</button><button id="bd" aria-label="Direita">▶</button></div><button id="bp">Pular</button></div>
+
+<section class="pan so pa"><div>
+  <h2>Pausa</h2>
+  <p>A massa é sempre a mesma. <b>Alto</b> escala, <b>largo</b> plana, boia e pisa em prego, <b>redondo</b> rola, <b>pequeno</b> pesa e passa em qualquer fresta.</p>
+  <p>O tempo quase para enquanto você desenha, até no meio de um pulo. Você evolui a cada porta, no que mais usou.</p>
+  <p class="tec">Teclas: 1 a 6 trocam de herói, R volta à bandeira, M tira o som.</p>
+  <div class="bs"><button id="voltar" class="p">Voltar</button><button id="refazer">Voltar à bandeira</button><button id="zerar">Recomeçar</button></div>
+</div></section>
+<section id="fim" class="pan so f"><div>
+  <h2>O time está completo!</h2>
+  <p>Os seus desenhos vieram dançar.</p>
+  <dl><dt>Tempo</dt><dd id="ft"></dd><dt>Botões</dt><dd id="fb"></dd><dt>Desenhos</dt><dd id="fd"></dd><dt>Evolução</dt><dd id="fe"></dd></dl>
+  <div class="bs"><button id="denovo" class="p">Jogar de novo</button></div>
+</div></section>
+<script type="module" src="jogo.js"></script>
+</body>
+</html>
