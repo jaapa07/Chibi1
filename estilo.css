@@ -1,0 +1,31 @@
+/* Aparência comum dos modelos 2 e 3. Cada página define --fundo e as cores próprias. */
+:root{color-scheme:light;--ink:#3a1f3d;--creme:#fff4e0;--sol:#ffcf2e;--tomate:#f2513f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+body{background:var(--fundo);color:var(--ink);font:600 16px/1.35 Grandstander,ui-rounded,"Trebuchet MS",sans-serif}
+canvas{display:block}#tela,#lousa{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#lousa{pointer-events:none}
+button{font:inherit;color:inherit;border:3px solid var(--ink);background:var(--creme);border-radius:16px;min-height:46px;padding:6px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button.p{background:var(--sol);font-size:22px;font-weight:900;padding:10px 30px}[hidden]{display:none!important}
+.so{display:none}[data-modo=jogo] .so.j,[data-modo=pausa] .so.pa,[data-modo=fim] .so.f,[data-modo=titulo] .so.t{display:flex}
+i{display:block;background:url(retratos.webp) 0 0/600% 100%}
+#titulo{position:fixed;inset:0;padding:clamp(18px,4vw,56px);flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;pointer-events:none}
+#titulo>*{max-width:430px}#titulo button{pointer-events:auto}
+h1{margin:0;font-weight:900;font-size:clamp(54px,8.6vw,104px);line-height:.9;color:var(--creme);paint-order:stroke fill;-webkit-text-stroke:14px var(--ink);filter:drop-shadow(0 7px 0 var(--ink))}
+p{margin:0}#titulo p{font-size:19px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px var(--ink)}
+.bs{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#topo{position:fixed;top:12px;left:12px;right:12px;gap:8px;align-items:flex-start;pointer-events:none}#topo button{pointer-events:auto}
+.cx{background:var(--creme);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+#aviso,#dica{position:fixed;left:50%;transform:translate(-50%,-12px);opacity:0;transition:.25s;pointer-events:none;text-align:center;width:max-content}
+#aviso.on,#dica.on{opacity:1;transform:translate(-50%,0)}[data-modo=titulo] #dica,[data-modo=fim] #dica,[data-modo=pausa] #dica,[data-modo=fim] #aviso{display:none}
+#aviso{font-size:23px;font-weight:900;color:#fff;paint-order:stroke fill;-webkit-text-stroke:7px var(--ink);max-width:calc(100vw - 32px)}
+#dica{background:var(--creme);border:3px solid var(--ink);border-radius:18px;padding:9px 18px;font-size:17px;max-width:min(560px,calc(100vw - 24px))}
+.barra{height:16px;border:3px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}.barra>div{height:100%;width:0;background:var(--tomate)}
+.pan{position:fixed;inset:0;align-items:center;justify-content:center;padding:16px;background:rgba(58,31,61,.45)}.pan.leve{background:none;align-items:flex-end}
+.pan>div,.pan>div *{touch-action:pan-y}.pan>div{background:var(--creme);border:4px solid var(--ink);border-radius:28px;padding:24px;width:min(440px,100%);max-height:100%;overflow:auto;display:grid;gap:14px}
+h2{margin:0;font-size:32px;font-weight:900;line-height:1.05}
+#carregando{position:fixed;inset:0;display:grid;place-items:center;background:var(--fundo);font-size:22px;font-weight:700;z-index:9;text-align:center;padding:16px}
+@media(hover:none),(pointer:coarse){.tec{display:none}}
+@media(max-width:700px){#titulo{align-items:center;text-align:center;padding-block:28px}#titulo h1{margin-bottom:auto;font-size:clamp(50px,16vw,92px)}#titulo .bs{justify-content:center}h2{font-size:26px}.pan>div,.pan>div *{touch-action:pan-y}.pan>div{padding:18px;gap:10px}#topo button{padding:6px 11px}}
+@media(max-height:480px){h1{font-size:56px}#titulo{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guerra de Rabisco</title>
+<meta name="claude:search" content="Jogo 3D chibi toon de batalha em que cada desenho do jogador vira uma criatura de massinha e marcha sobre um caderno gigante. A forma decide a classe: bola, lança, muralha, enxame ou espinho. O vilão, um borrão de tinta, copia os desenhos do próprio jogador, e quem sobrevive evolui. Tem campanha de dez páginas em cinco matérias, cartas de melhoria, modo infinito, duelo para dois e álbum. Também: draw your army, tug of war, tower rush, autobattler.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+:root{--fundo:#58c4b0}
+#topo{justify-content:space-between}#vidas{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;flex:1;max-width:640px;margin:0 auto}#vidas small{font-size:14px;display:block}#vidas .barra>div{background:#ff9d2e}#vidas .r{text-align:right}#vidas .r .barra>div{background:#4b57d6;margin-left:auto}
+#tinta{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));gap:12px;align-items:center;pointer-events:none}#tinta .barra{flex:1;height:22px}#tinta .barra>div{background:#ffcf2e}#nt{min-width:92px;text-align:center}
+#time{position:fixed;left:12px;top:82px;flex-direction:column;gap:8px}
+#time button{position:relative;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;overflow:hidden;box-shadow:0 3px 0 var(--ink)}#time i{width:100%;height:100%}#time button::after{content:"";position:absolute;inset:0;background:conic-gradient(rgba(58,31,61,.78) calc(var(--r,0)*1%),transparent 0)}#time button:disabled{background:var(--ink)}#time button:disabled i{filter:brightness(0) opacity(.45)}
+#roda{position:fixed;right:12px;top:82px;flex-direction:column;gap:3px;font-size:14px;font-weight:700;padding:8px 12px}#roda b{color:#c93a2a}
+#t2{display:none}.duplo #t2{display:block}.duplo #time,.duplo #roda{display:none!important}#t2>div{margin-left:auto}
+#titulo>*{max-width:560px}h1{font-size:clamp(50px,7.4vw,92px)}#titulo p{max-width:400px}#titulo button{pointer-events:auto}#dif button{min-height:44px;padding:3px 14px;line-height:1.1}#dif small{display:block;font-size:13px}[aria-pressed=true]{outline:4px solid var(--tomate)}
+[data-modo=album] .so.al{display:flex}.al>div{width:min(760px,100%)!important}#bichos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}#bichos li{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;text-align:center;line-height:1.2}#bichos svg{width:74px;height:74px;display:block;margin:auto}#bichos b{display:block}#bichos small{font-size:13px}#bichos .vz{grid-column:1/-1;padding:20px}[data-modo=album] #dica,[data-modo=album] #aviso,[data-modo=titulo] #aviso{display:none}
+#cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#cartas:empty{display:none}#cartas button{display:grid;gap:4px;align-content:start;padding:12px 10px;background:var(--sol);text-align:left;line-height:1.2}#cartas b{font-size:17px;font-weight:900}#cartas span,#cartas small{font-size:14px}.f>div{width:min(620px,100%)!important}
+#dica{top:84px}#aviso{bottom:64px}
+@media(max-width:700px){#cartas{grid-template-columns:1fr}#cartas button{padding:8px 12px}#dica{top:auto;bottom:112px}#roda{top:auto;bottom:66px;left:12px;right:12px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 12px;font-size:13px;padding:5px 8px}#aviso{bottom:226px;font-size:19px}#dica{bottom:152px}#topo{flex-wrap:wrap}#vidas{order:2;flex-basis:100%}#time{top:134px;flex-direction:row;gap:7px}#time button{width:46px;height:46px}#topo>.bs{margin-left:auto}}
+@media(max-height:480px){#time{gap:3px;top:70px}#time button{width:38px;height:38px}#roda{top:70px}}
+</style>
+</head>
+<body data-modo="titulo">
+<canvas id="tela" aria-label="Campo de batalha"></canvas><canvas id="lousa"></canvas>
+<div id="carregando">Apontando os lápis…</div>
+<section id="titulo" class="so t"><h1>Guerra de Rabisco</h1><p>Desenhe bichos e eles saem do papel para lutar. Cuidado: o Borrão copia os seus desenhos.</p><div class="bs"><button id="jogar" class="p">Jogar</button><button id="duelo">Dois jogadores</button><button id="album">Álbum</button></div><div id="dif" class="bs" role="group" aria-label="Dificuldade"></div></section>
+<section class="pan so al"><div><div class="bs"><h2>Álbum de bichos</h2><button id="menu3">Voltar</button></div><ul id="bichos"></ul></div></section>
+<header id="topo" class="so j"><div id="vidas" class="cx"><div><small id="na">Seu estojo</small><div class="barra" id="va"><div></div></div></div><span id="pag"></span><div class="r"><small id="nb">Borrão</small><div class="barra" id="vb"><div></div></div></div></div><div class="bs"><button id="som" aria-pressed="false">Som</button><button id="pausar">Pausa</button></div></header>
+<nav id="time" class="so j" aria-label="Golpes dos heróis"></nav>
+<div id="roda" class="so j cx"></div>
+<div id="tinta" class="so j"><div class="barra"><div></div></div><span id="nt" class="cx"></span><div class="barra d2" id="t2"><div></div></div></div>
+<div id="dica" role="status"></div><div id="aviso" role="status"></div>
+<section class="pan so pa"><div><h2>Pausa</h2><p>Arraste em qualquer lugar para desenhar um bicho. Desenho grande aguenta mais e gasta mais tinta.</p><p>Cada classe vence outra por quase o dobro do dano. O Borrão copia o que você mais desenha, então varie, ou prepare a resposta para o seu próprio desenho.</p><p>Toque num herói para usar o golpe dele. Quem sobrevive à página evolui.</p><div class="bs"><button id="voltar" class="p">Voltar</button><button id="refazer">Recomeçar</button><button id="menu1">Menu</button></div></div></section>
+<section class="pan leve so f"><div><h2 id="ft"></h2><p id="fx"></p><div id="cartas"></div><div class="bs"><button id="prox" class="p"></button><button id="menu2">Menu</button></div></div></section>
+<script type="module" src="guerra.js"></script>
+</body></html>

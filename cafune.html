@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cafuné: planeta gata</title>
+<meta name="claude:search" content="Jogo 3D chibi toon relaxante em que o planeta é uma gata peluda. O jogador penteia o pelo com o dedo ou o mouse e os heróis escorregam na direção penteada até a almofada certa. Tem doze gatas num mapa, pulgas, nós, túnel pelas orelhas, espirro, acessórios e um modo livre para pintar o pelo. Também: fur combing puzzle, planet cat, indirect control, cozy game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+:root{--fundo:#ffb59e}
+#topo{justify-content:space-between}#inf{display:grid;gap:6px;width:190px}#inf small{font-size:14px;display:flex;justify-content:space-between}#ron>div{background:#ff7fa8}
+#time{position:fixed;left:12px;top:112px;flex-direction:column;gap:7px}
+#time button{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;overflow:hidden;box-shadow:0 3px 0 var(--ink);border-width:4px}#time i{width:100%;height:100%}#time .ok i{filter:grayscale(1) opacity(.45)}
+[data-modo=mapa] .so.m{display:flex}[data-modo=mapa] #aviso,[data-modo=mapa] #dica{display:none}#mapa>div{width:min(820px,100%)}#gatas{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}#gatas button{display:grid;justify-items:center;padding:8px 4px;line-height:1.15}#gatas svg{width:62px}#gatas b{font-size:15px}#gatas small{font-size:13px}#gatas button:disabled{filter:grayscale(1) opacity(.45);box-shadow:none;cursor:default}
+#roupas{display:flex;flex-wrap:wrap;gap:8px}#roupas button{min-height:44px;font-size:15px;padding:4px 12px}[aria-pressed=true]{outline:4px solid var(--tomate)}#mapa .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+#tintas{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:14px;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px)}[data-modo=jogo].livre #tintas{display:flex}#tintas button{min-width:44px;min-height:44px;padding:0 10px;font-size:15px}.livre #time{display:none!important}.livre #dica{bottom:84px}
+#dica{bottom:20px}#aviso{top:120px}
+@media(max-width:700px){#inf{width:186px}}@media(max-height:480px){#time{flex-direction:row;top:auto;bottom:12px}#dica{left:auto;right:12px;transform:none!important;max-width:45vw}}
+</style>
+</head>
+<body data-modo="titulo">
+<canvas id="tela" aria-label="Planeta gata"></canvas>
+<div id="carregando">Escovando a gata…</div>
+<section id="titulo" class="so t"><h1>Cafuné</h1><p>Este planeta é uma gata. Penteie o pelo dela e todo mundo escorrega para onde você penteou.</p><div class="bs"><button id="jogar" class="p">Jogar</button></div></section>
+<section id="mapa" class="pan so m"><div><div class="cab"><h2>Doze gatas</h2><span id="soma" class="cx"></span><button id="livre" class="p">Só cafuné</button></div><div id="gatas"></div><div id="roupas"></div></div></section>
+<div id="tintas"></div>
+<header id="topo" class="so j"><div id="inf" class="cx"><small><span id="fase"></span><span id="rel"></span></small><div class="barra" id="ron" role="img" aria-label="Ronrom"><div></div></div><small><span>Ronrom</span><span id="px"></span></small></div><div class="bs"><button id="som" aria-pressed="false">Som</button><button id="pausar">Pausa</button></div></header>
+<nav id="time" class="so j" aria-label="Encontrar herói"></nav>
+<div id="dica" role="status"></div><div id="aviso" role="status"></div>
+<section class="pan so pa"><div><h2>Pausa</h2><p>Arraste no pelo para pentear. Arraste no céu, ou use as setas, para girar o planeta. Toque num retrato para achar o herói, e de novo para achar a almofada dele.</p><p>Penteie com calma para encher o ronrom. Com a gata ronronando, todos deslizam mais rápido. Riscar depressa irrita a gata.</p><div class="bs"><button id="voltar" class="p">Voltar</button><button id="refazer">Refazer fase</button><button id="mapap">Mapa</button></div></div></section>
+<section class="pan leve so f"><div><h2 id="ft"></h2><p id="fx"></p><div class="bs"><button id="prox" class="p">Próxima gata</button><button id="denovo">Refazer</button><button id="mapaf">Mapa</button></div></div></section>
+<script type="module" src="cafune.js"></script>
+</body></html>
